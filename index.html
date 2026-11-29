@@ -4,14 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMIAN TIME | Boutique Exclusiva</title>
-    
-    <!-- FAVICON -->
     <link rel="icon" type="image/jpeg" href="logo.jpeg">
-
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
-    <!-- SUPABASE SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
@@ -35,7 +31,6 @@
         }
         * { box-sizing: border-box; }
 
-        /* ===== LUCES Y HEADER ===== */
         .glow-orb { position: fixed; border-radius: 50%; filter: blur(150px); z-index: 0; opacity: 0.4; pointer-events: none; animation: flotar 15s infinite alternate; }
         .orb-1 { top: -10%; left: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%); }
         .orb-2 { bottom: -20%; right: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(120, 80, 10, 0.15) 0%, transparent 70%); animation-delay: -5s; }
@@ -49,11 +44,11 @@
         .cart-badge { background: #000; color: var(--gold); font-size: 0.8rem; width: 22px; height: 22px; border-radius: 50%; display: flex; justify-content: center; align-items: center; opacity: 0; transform: scale(0); transition: 0.3s; border: 1px solid var(--gold); }
         .cart-badge.active { opacity: 1; transform: scale(1); }
 
-        /* ===== HERO Y MARQUEE ===== */
         .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 100px 8% 50px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(20, 15, 5, 0.5) 0%, transparent 70%); }
         .hero-text-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Cinzel', serif; font-size: 25vw; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(212, 175, 55, 0.08); z-index: 0; letter-spacing: 20px; pointer-events: none; }
         .hero-content { position: relative; z-index: 2; }
-        .hero-subtitle { color: var(--gold); font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+        .hero-subtitle { color: var(--gold); font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; display: block; animation: text-glow 3s ease-in-out infinite; }
+        @keyframes text-glow{0%,100%{text-shadow:0 0 5px rgba(212,175,55,.3);}50%{text-shadow:0 0 20px rgba(212,175,55,.9);}}
         .hero-title { font-family: 'Cinzel', serif; font-size: 5rem; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(to right, #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-desc { color: #bbb; line-height: 1.8; font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 90%; }
         .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(45deg, var(--gold-dark), var(--gold)); color: #000; padding: 1.2rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; box-shadow: 0 10px 30px rgba(212,175,55,0.2); }
@@ -67,7 +62,6 @@
         .marquee-content { display: flex; white-space: nowrap; font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 3px; animation: scroll 20s linear infinite; }
         @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* ===== CATÁLOGO ===== */
         .catalogo-section { padding: 6rem 5%; position: relative; z-index: 5; min-height: 80vh; flex-grow: 1; background-color: #020202; background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 Q 50 50 100 100 T 200 100' fill='none' stroke='rgba(212,175,55,0.05)' stroke-width='2'/%3E%3Cpath d='M0 150 Q 50 100 100 150 T 200 150' fill='none' stroke='rgba(212,175,55,0.05)' stroke-width='2'/%3E%3Cpath d='M0 50 Q 50 0 100 50 T 200 50' fill='none' stroke='rgba(212,175,55,0.05)' stroke-width='2'/%3E%3C/svg%3E"), radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 60%); background-attachment: fixed; background-size: 200px 200px, 100% 100%; border-top: 1px solid rgba(212, 175, 55, 0.1); }
         
         .section-header { text-align: center; margin-bottom: 3rem; }
@@ -84,16 +78,19 @@
 
         .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; justify-items: center; }
 
-        .card { display: flex; flex-direction: column; background: linear-gradient(145deg, var(--card-bg-start), var(--card-bg-end)); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; padding: 1.2rem; width: 100%; max-width: 280px; box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.5); position: relative; transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s; }
+        .card { display: flex; flex-direction: column; background: linear-gradient(145deg, var(--card-bg-start), var(--card-bg-end)); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 20px; padding: 1.2rem; width: 100%; max-width: 280px; box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.5); position: relative; transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s; overflow: hidden; }
         .card:hover { border-color: var(--gold); box-shadow: 0 20px 45px rgba(0,0,0,0.9), 0 0 20px rgba(212,175,55,0.3); transform: translateY(-5px); }
         .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent); z-index: 1; }
+        .card::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .8s ease;pointer-events:none;z-index:2;}
+        .card:hover::after{left:130%;}
 
         .card-img-container { height: 200px; position: relative; margin-bottom: 1rem; overflow: hidden; border-radius: 10px; cursor: pointer; background: #ffffff; }
-        .card-img-container::after { content: '🔍 Ver Detalle'; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.7); color: var(--gold-dark); display: flex; justify-content: center; align-items: center; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; opacity: 0; transition: 0.3s; pointer-events: none; }
+        .card-img-container::after { content: '🔍 Ver Detalle'; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.7); color: var(--gold-dark); display: flex; justify-content: center; align-items: center; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 4; }
         .card-img-container:hover::after { opacity: 1; }
 
         .card-slider { display: flex; height: 100%; width: 100%; transition: transform 0.4s ease-in-out; }
-        .card-slider img { min-width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.2)); }
+        .card-slider img { min-width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.2)); transition: transform 0.5s ease; }
+        .card-img-container:hover .card-slider img { transform: scale(1.15); }
 
         .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9); color: var(--gold-dark); border: 1px solid rgba(158, 124, 35, 0.3); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; z-index: 10; opacity: 0; transition: 0.3s; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; }
         .card:hover .slider-btn { opacity: 1; }
@@ -111,6 +108,9 @@
         .btn-card-add { width: 40px; height: 40px; border-radius: 50%; background: #111; border: none; color: var(--gold); font-size: 1rem; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
         .btn-card-add:hover { background: var(--gold-dark); color: #fff; transform: scale(1.1); }
 
+        .card-new-badge{position:absolute;top:10px;left:10px;background:linear-gradient(45deg,var(--gold-dark),var(--gold-bright));color:#000;font-size:.65rem;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:1.5px;z-index:5;text-transform:uppercase;box-shadow:0 5px 15px rgba(212,175,55,.5);animation:badge-pulse 2s infinite;}
+        @keyframes badge-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+
         .hidden { display: none !important; }
 
         .pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4rem; }
@@ -118,7 +118,6 @@
         .page-btn:hover { background: rgba(212, 175, 55, 0.2); }
         .page-btn.active { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(212,175,55,0.4); }
 
-        /* ===== FOOTER ===== */
         footer { background-color: #020202; padding: 3rem 5%; border-top: 1px solid rgba(212, 175, 55, 0.2); position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
         .footer-left { display: flex; align-items: center; }
         .footer-logo { height: 130px; filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3)); }
@@ -127,14 +126,11 @@
         .social-icons a { color: var(--gold); font-size: 1.3rem; width: 45px; height: 45px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s ease; background: transparent; }
         .social-icons a:hover { background-color: var(--gold); color: #000; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); }
         .social-icons a.whatsapp:hover { background-color: var(--whatsapp); border-color: var(--whatsapp); color: #fff; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
-        
         .btn-warranty { background: transparent; border: none; color: var(--gold-dark); font-size: 0.9rem; text-decoration: underline; cursor: pointer; margin-bottom: 0.5rem; transition: 0.3s; font-family: 'Montserrat', sans-serif; }
         .btn-warranty:hover { color: var(--gold); }
-        
         .footer-text { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px; margin: 0; }
         .footer-text span { color: var(--gold-dark); font-weight: 700; }
 
-        /* ===== MODAL USUARIO ===== */
         .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px); justify-content: center; align-items: center; opacity: 0; transition: opacity 0.4s ease; padding: 20px; }
         .modal.active { display: flex; opacity: 1; }
         .modal-content { background: #ffffff; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; width: 100%; max-width: 900px; max-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; box-shadow: 0 50px 100px rgba(0,0,0,1); transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden; }
@@ -142,8 +138,9 @@
         .close-modal { position: absolute; top: 15px; right: 20px; color: #333; font-size: 2rem; cursor: pointer; z-index: 10; transition: 0.3s; line-height: 1; background: #fff; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .close-modal:hover { color: #fff; background: var(--gold-dark); transform: rotate(90deg); }
         .modal-left { padding: 2rem; display: flex; flex-direction: column; background: #fafafa; border-right: 1px solid #eee; overflow-y: auto; }
-        .main-image-container { width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; margin-bottom: 1rem; }
-        .main-image-container img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); }
+        .main-image-container { width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; margin-bottom: 1rem; overflow: hidden; border-radius: 8px; cursor: zoom-in; }
+        .main-image-container img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); transition: transform 0.4s ease; }
+        .main-image-container:hover img { transform: scale(1.2); }
         .thumbnail-container { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .thumbnail-container img { width: 60px; height: 60px; object-fit: contain; border: 2px solid transparent; border-radius: 8px; cursor: pointer; background: #fff; padding: 5px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .thumbnail-container img:hover { border-color: #ccc; }
@@ -156,18 +153,15 @@
         .spec-item i { color: var(--gold-dark); font-size: 1rem; width: 20px; text-align: center; }
         .spec-item strong { display: block; font-size: 0.7rem; color: #888; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
         .modal-desc { font-size: 0.95rem; line-height: 1.6; color: #666; margin-bottom: 1.5rem; }
-        .availability { color: #2e7d32; font-weight: 600; font-size: 0.9rem; margin-bottom: 1.5rem; }
         .qty-buy-row { display: flex; gap: 15px; align-items: center; margin-top: auto; }
         .qty-input { width: 80px; padding: 0.9rem; border: 1px solid #ccc; border-radius: 6px; text-align: center; font-size: 1rem; font-family: 'Montserrat', sans-serif; font-weight: 600; color: #111; outline: none; }
         .modal-btn-buy { flex-grow: 1; padding: 1rem; background: #111; color: #fff; border: none; border-radius: 6px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; font-family: 'Montserrat', sans-serif; }
         .modal-btn-buy:hover { background: var(--gold-dark); color: #fff; }
 
-        /* ===== MODAL GARANTÍA ===== */
         #warrantyModal .modal-content { grid-template-columns: 1fr; max-width: 600px; background: #111; color: white; }
         #warrantyModal .close-modal { color: #fff; background: #333; }
         #warrantyModal .warranty-body { padding: 2.5rem; white-space: pre-wrap; line-height: 1.8; font-size: 0.95rem; color: #ddd; font-family: 'Montserrat', sans-serif;}
 
-        /* ===== CARRITO ===== */
         .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; }
         .cart-overlay.active { opacity: 1; visibility: visible; }
         .cart-drawer { position: fixed; top: 0; right: -450px; width: 100%; max-width: 400px; height: 100vh; background: #080808; z-index: 1001; box-shadow: -10px 0 30px rgba(0,0,0,0.9); border-left: 1px solid rgba(212,175,55,0.2); transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1); display: flex; flex-direction: column; }
@@ -197,61 +191,162 @@
         .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--gold); color: #000; padding: 1rem 2rem; border-radius: 50px; font-weight: 800; box-shadow: 0 10px 30px rgba(212,175,55,0.3); z-index: 9999; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .toast.show { transform: translateX(-50%) translateY(0); }
 
+        /* ===== LOADER ===== */
+        .premium-loader{position:fixed;inset:0;background:#000;z-index:100000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:25px;transition:opacity .8s,visibility .8s;}
+        .premium-loader.hidden-loader{opacity:0;visibility:hidden;}
+        .loader-ring{width:85px;height:85px;border:3px solid rgba(212,175,55,.15);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;}
+        @keyframes spin{to{transform:rotate(360deg);}}
+        .loader-brand{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);letter-spacing:10px;animation:pulse-brand 1.5s ease-in-out infinite;}
+        .loader-brand span{color:#fff;font-weight:400;}
+        @keyframes pulse-brand{0%,100%{opacity:.5;}50%{opacity:1;}}
+        .loader-text{color:#555;font-size:.75rem;letter-spacing:4px;text-transform:uppercase;}
+
+        /* ===== SCROLL PROGRESS ===== */
+        .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-bright));z-index:10000;box-shadow:0 0 12px var(--gold);transition:width .1s;}
+
+        /* ===== CURSOR ===== */
+        .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:99998;border-radius:50%;transform:translate(-50%,-50%);}
+        .cursor-dot{width:8px;height:8px;background:var(--gold-bright);box-shadow:0 0 15px var(--gold);}
+        .cursor-ring{width:38px;height:38px;border:1.5px solid var(--gold);transition:width .2s,height .2s,background .2s;}
+        .cursor-ring.hovering{width:60px;height:60px;background:rgba(212,175,55,.15);border-color:var(--gold-bright);}
+        @media (max-width:900px){.cursor-dot,.cursor-ring{display:none;}}
+
+        /* ===== PARTÍCULAS ===== */
+        .particles-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+        .particle{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;opacity:0;box-shadow:0 0 8px var(--gold);animation:particle-float linear infinite;}
+        @keyframes particle-float{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:.8;}90%{opacity:.8;}100%{transform:translateY(-10vh) scale(1);opacity:0;}}
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .float-whatsapp{position:fixed;bottom:25px;right:25px;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);color:#fff;display:flex;justify-content:center;align-items:center;font-size:1.8rem;text-decoration:none;z-index:999;box-shadow:0 10px 30px rgba(37,211,102,.4);animation:wa-pulse 2s infinite;}
+        @keyframes wa-pulse{0%,100%{transform:scale(1);box-shadow:0 10px 30px rgba(37,211,102,.4);}50%{transform:scale(1.08);box-shadow:0 15px 45px rgba(37,211,102,.7);}}
+        .float-whatsapp:hover{background:#1ebe5d;transform:scale(1.15);}
+
+        /* ===== REVEAL ===== */
+        .reveal{opacity:0;transform:translateY(50px);transition:opacity .8s ease,transform .8s ease;}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+
+        /* ===== FEATURES STRIP ===== */
+        .features-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;padding:3rem 8%;position:relative;z-index:5;background:#020202;}
+        .feature-item{text-align:center;padding:2rem 1.5rem;border:1px solid rgba(212,175,55,.12);border-radius:12px;background:rgba(10,10,10,.5);transition:.4s;}
+        .feature-item:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 15px 30px rgba(212,175,55,.12);}
+        .feature-item i{font-size:2rem;color:var(--gold);margin-bottom:1rem;}
+        .feature-item h4{font-family:'Cinzel',serif;color:#fff;margin:0 0 .3rem;font-size:1.1rem;}
+        .feature-item p{color:var(--text-muted);font-size:.85rem;margin:0;}
+
+        /* ===== STEPS (Cómo pedir) ===== */
+        .how-to-buy{padding:6rem 8%;background:linear-gradient(180deg,transparent,rgba(212,175,55,.03),transparent);position:relative;z-index:5;border-top:1px solid rgba(212,175,55,.1);border-bottom:1px solid rgba(212,175,55,.1);}
+        .how-to-buy .section-header{margin-bottom:4rem;}
+        .how-to-buy .section-subtitle{color:#888;font-size:.95rem;max-width:600px;margin:0 auto;}
+        .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;}
+        .step-card{background:linear-gradient(145deg,rgba(20,15,5,.7),rgba(10,10,10,.7));border:1px solid rgba(212,175,55,.15);border-radius:16px;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;transition:.4s;}
+        .step-card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 20px 40px rgba(212,175,55,.15);}
+        .step-number{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:45px;height:45px;background:linear-gradient(45deg,var(--gold-dark),var(--gold));border-radius:50%;color:#000;font-family:'Cinzel',serif;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(212,175,55,.4);}
+        .step-icon{font-size:2.5rem;color:var(--gold);margin:0.5rem 0 1rem;display:block;}
+        .step-card h4{font-family:'Cinzel',serif;color:#fff;font-size:1.15rem;margin:0 0 0.5rem;}
+        .step-card p{color:#888;font-size:.85rem;margin:0;line-height:1.5;}
+
+        /* ===== FEEDBACK ===== */
+        .feedback-section{padding:6rem 8%;background:linear-gradient(180deg,#020202,#050505);position:relative;z-index:5;}
+        .feedback-section .section-header{margin-bottom:3rem;}
+        .feedback-section .section-subtitle{color:#888;font-size:.95rem;max-width:600px;margin:0 auto;}
+        .feedback-form{max-width:700px;margin:0 auto;background:linear-gradient(145deg,rgba(20,15,5,.9),rgba(10,10,10,.9));border:1px solid rgba(212,175,55,.2);border-radius:20px;padding:2.5rem;box-shadow:0 20px 50px rgba(0,0,0,.6);}
+        .feedback-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+        .feedback-form input,.feedback-form textarea{width:100%;background:rgba(0,0,0,.5);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:1rem 1.2rem;color:#fff;font-family:'Montserrat',sans-serif;font-size:.95rem;outline:none;transition:.3s;}
+        .feedback-form input:focus,.feedback-form textarea:focus{border-color:var(--gold);box-shadow:0 0 15px rgba(212,175,55,.2);background:rgba(20,15,5,.7);}
+        .feedback-form textarea{min-height:140px;resize:vertical;margin-bottom:1.5rem;}
+        .feedback-form button{width:100%;padding:1.1rem;background:linear-gradient(45deg,var(--gold-dark),var(--gold));color:#000;border:none;border-radius:10px;font-weight:800;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Montserrat',sans-serif;}
+        .feedback-form button:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 15px 30px rgba(212,175,55,.4);}
+        .feedback-form button:disabled{opacity:.6;cursor:not-allowed;}
+        .feedback-success{background:rgba(37,211,102,.1);border:1px solid var(--whatsapp);color:#fff;padding:1rem;border-radius:10px;text-align:center;margin-bottom:1rem;font-size:.9rem;display:none;}
+        .feedback-success.show{display:block;animation:badge-pulse 0.5s;}
+        @media(max-width:700px){.feedback-row{grid-template-columns:1fr;}}
+
         /* ==========================================
-           ADMIN PANEL STYLES
+           ADMIN PRO STYLES
         ========================================== */
         .admin-container { display: flex; width: 100vw; height: 100vh; background: #050505; position: fixed; top: 0; left: 0; z-index: 9999; }
-        .admin-sidebar { width: 260px; background: #0a0a0a; border-right: 1px solid var(--gold-dark); padding: 2rem 0; display: flex; flex-direction: column; }
-        .admin-sidebar h2 { font-family: 'Cinzel', serif; color: var(--gold); text-align: center; margin-bottom: 2rem; font-size: 1.5rem; }
-        .admin-menu-item { padding: 1rem 2rem; color: #aaa; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; font-weight: 600; border-left: 3px solid transparent; }
+        .admin-sidebar { width: 270px; background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%); border-right: 1px solid rgba(212,175,55,.2); padding: 2rem 0; display: flex; flex-direction: column; }
+        .admin-sidebar h2 { font-family: 'Cinzel', serif; color: var(--gold); text-align: center; margin-bottom: 2.5rem; font-size: 1.5rem; letter-spacing: 3px; }
+        .admin-sidebar h2::after { content: ''; display: block; width: 50px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0.5rem auto 0; }
+        .admin-menu-item { padding: 1rem 2rem; color: #888; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 12px; font-weight: 600; border-left: 3px solid transparent; font-size: 0.9rem; }
         .admin-menu-item:hover { background: rgba(212,175,55,0.05); color: var(--gold-bright); }
-        .admin-menu-item.active { background: rgba(212,175,55,0.1); color: var(--gold-bright); border-left-color: var(--gold); }
-        .admin-content { flex-grow: 1; padding: 3rem; overflow-y: auto; }
-        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #222; padding-bottom: 1rem; }
-        .admin-header h1 { font-family: 'Cinzel', serif; color: white; font-size: 2rem; margin: 0; }
-        .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
-        .admin-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 1rem; text-align: center; }
-        .admin-card img { width: 100%; height: 150px; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 1rem; }
-        .admin-card h4 { color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
-        .admin-card p { color: #aaa; font-size: 0.9rem; margin-bottom: 1rem; }
-        .admin-card-actions { display: flex; gap: 10px; justify-content: center; }
-        .admin-card-actions button { padding: 0.5rem 1rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; transition: 0.3s; }
+        .admin-menu-item.active { background: linear-gradient(90deg, rgba(212,175,55,0.15), transparent); color: var(--gold-bright); border-left-color: var(--gold); }
+        .admin-menu-item i { width: 20px; text-align: center; font-size: 1rem; }
+        
+        .admin-content { flex-grow: 1; padding: 2.5rem 3rem; overflow-y: auto; background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.05) 0%, transparent 50%); }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(212,175,55,.15); flex-wrap: wrap; gap: 1rem; }
+        .admin-header h1 { font-family: 'Cinzel', serif; color: #fff; font-size: 2rem; margin: 0; letter-spacing: 1px; }
+        
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .admin-stat-box { background: linear-gradient(145deg, #151515, #0a0a0a); border: 1px solid rgba(212,175,55,.15); border-radius: 12px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 1rem; transition: .3s; }
+        .admin-stat-box:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212,175,55,.1); }
+        .admin-stat-box i { font-size: 1.8rem; color: var(--gold); }
+        .admin-stat-box .stat-info h3 { color: #fff; margin: 0; font-size: 1.6rem; font-family: 'Cinzel', serif; }
+        .admin-stat-box .stat-info p { color: #888; margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+        .admin-card { background: linear-gradient(145deg, #151515, #0a0a0a); border: 1px solid rgba(212,175,55,.15); border-radius: 14px; padding: 1rem; text-align: center; transition: .3s; position: relative; overflow: hidden; }
+        .admin-card:hover { border-color: var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,.5), 0 0 20px rgba(212,175,55,.15); transform: translateY(-4px); }
+        .admin-card img { width: 100%; height: 160px; object-fit: contain; background: #fff; border-radius: 10px; margin-bottom: 1rem; }
+        .admin-card h4 { color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.05rem; margin: 0 0 0.5rem; }
+        .admin-card p { color: #aaa; font-size: 0.9rem; margin: 0 0 1rem; font-weight: 600; }
+        .admin-card-actions { display: flex; gap: 8px; justify-content: center; }
+        .admin-card-actions button { padding: 0.5rem 0.9rem; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem; transition: 0.3s; }
         .btn-edit { background: var(--gold-dark); color: #fff; }
         .btn-edit:hover { background: var(--gold); color: #000; }
         .btn-delete { background: #ff4444; color: #fff; }
         .btn-delete:hover { background: #cc0000; }
-        .btn-add { background: var(--gold); color: #000; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; transition: 0.3s; }
-        .btn-add:hover { background: var(--gold-bright); transform: translateY(-2px); }
-        
-        /* Admin Form Modal */
-        .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
-        .admin-modal.active { display: flex; }
-        .admin-form { background: #111; padding: 2rem; border-radius: 16px; width: 100%; max-width: 600px; border: 1px solid var(--gold-dark); max-height: 90vh; overflow-y: auto; }
-        .admin-form h2 { color: var(--gold); margin-bottom: 1.5rem; font-family: 'Cinzel', serif; }
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; color: #ccc; margin-bottom: 0.5rem; font-size: 0.9rem; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem; background: #222; border: 1px solid #444; border-radius: 8px; color: white; font-family: 'Montserrat', sans-serif; outline: none; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
-        .form-group textarea { resize: vertical; height: 80px; }
-        .image-preview { width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #444; margin-top: 10px; display: none; background: white; }
-        .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem; }
-        .btn-cancel { background: transparent; color: #aaa; border: 1px solid #555; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
-        .btn-cancel:hover { background: #333; color: white; }
-        .btn-save { background: var(--gold); color: #000; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 800; }
-        .btn-save:hover { background: var(--gold-bright); }
+        .btn-add { background: linear-gradient(45deg, var(--gold-dark), var(--gold)); color: #000; padding: 0.9rem 1.6rem; border-radius: 10px; font-weight: 800; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; transition: 0.3s; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+        .btn-add:hover { background: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,175,55,.3); }
 
-        /* Estilos específicos para el editor de garantía */
-        .warranty-editor { background: #111; border: 1px solid #333; border-radius: 12px; padding: 2rem; width: 100%; max-width: 800px; }
-        .warranty-editor h2 { color: var(--gold); margin-bottom: 1rem; font-family: 'Cinzel', serif; }
-        .warranty-editor textarea { width: 100%; height: 400px; background: #222; border: 1px solid #444; border-radius: 8px; color: white; padding: 1rem; font-family: 'Montserrat', sans-serif; line-height: 1.6; resize: vertical; outline: none; margin-bottom: 1.5rem; }
-        .warranty-editor textarea:focus { border-color: var(--gold); }
+        /* ADMIN FORM MODAL HORIZONTAL GRANDE */
+        .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
+        .admin-modal.active { display: flex; }
+        .admin-form { background: linear-gradient(145deg, #151515, #0a0a0a); padding: 2.5rem; border-radius: 20px; width: 100%; max-width: 1100px; border: 1px solid var(--gold-dark); max-height: 92vh; overflow-y: auto; box-shadow: 0 40px 100px rgba(0,0,0,0.9); }
+        .admin-form h2 { color: var(--gold); margin: 0 0 1.8rem; font-family: 'Cinzel', serif; font-size: 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(212,175,55,.2); }
+        .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 1.2rem; }
+        .form-grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+        .form-group { margin-bottom: 0; }
+        .form-group label { display: block; color: #bbb; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.9rem 1rem; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; color: white; font-family: 'Montserrat', sans-serif; outline: none; transition: .3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,.2); }
+        .form-group textarea { resize: vertical; height: 100px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .image-preview { width: 120px; height: 120px; object-fit: contain; border-radius: 8px; border: 1px solid #444; margin-top: 10px; display: none; background: white; }
+        .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(212,175,55,.15); }
+        .btn-cancel { background: transparent; color: #aaa; border: 1px solid #555; padding: 0.9rem 1.8rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: .3s; font-family: 'Montserrat', sans-serif; }
+        .btn-cancel:hover { background: #333; color: white; }
+        .btn-save { background: linear-gradient(45deg, var(--gold-dark), var(--gold)); color: #000; border: none; padding: 0.9rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 800; transition: .3s; font-family: 'Montserrat', sans-serif; }
+        .btn-save:hover { background: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,175,55,.3); }
+        @media(max-width:900px){.form-grid{grid-template-columns:1fr 1fr;}.form-grid-2{grid-template-columns:1fr;}}
+        @media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+
+        /* WARRANTY EDITOR */
+        .warranty-editor { background: linear-gradient(145deg, #151515, #0a0a0a); border: 1px solid rgba(212,175,55,.2); border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 900px; }
+        .warranty-editor h2 { color: var(--gold); margin: 0 0 1rem; font-family: 'Cinzel', serif; }
+        .warranty-editor textarea { width: 100%; height: 400px; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; color: white; padding: 1.2rem; font-family: 'Montserrat', sans-serif; line-height: 1.7; resize: vertical; outline: none; margin-bottom: 1.5rem; transition: .3s; }
+        .warranty-editor textarea:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,.2); }
+
+        /* FEEDBACK ADMIN */
+        .feedback-admin { display: flex; flex-direction: column; gap: 1rem; max-width: 900px; }
+        .feedback-card { background: linear-gradient(145deg, #151515, #0a0a0a); border: 1px solid rgba(212,175,55,.15); border-left: 4px solid var(--gold); border-radius: 12px; padding: 1.5rem; transition: .3s; }
+        .feedback-card:hover { border-color: var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,.4); }
+        .feedback-card.unread { border-left-color: var(--gold-bright); background: linear-gradient(145deg, rgba(30,25,10,.7), rgba(15,15,15,.9)); }
+        .feedback-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+        .feedback-card-head strong { color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.1rem; }
+        .feedback-card-head .fb-date { color: #666; font-size: 0.8rem; }
+        .feedback-card-email { color: var(--gold-dark); font-size: 0.85rem; margin-bottom: 0.8rem; }
+        .feedback-card-message { color: #ccc; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem; }
+        .feedback-card-actions { display: flex; gap: 10px; }
 
         /* LOGIN ADMIN */
-        .login-container { display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; background: #050505; flex-direction: column;}
-        .login-box { background: #111; padding: 3rem; border-radius: 16px; border: 1px solid var(--gold-dark); text-align: center; width: 100%; max-width: 400px;}
-        .login-box h2 { color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 2rem;}
-        .login-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; background: #222; border: 1px solid #444; color: white; border-radius: 8px; outline: none;}
-        .login-box button { width: 100%; padding: 1rem; background: var(--gold); color: #000; border: none; border-radius: 8px; font-weight: 800; cursor: pointer;}
+        .login-container { display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw; background: radial-gradient(circle at 50% 50%, #151515 0%, #050505 100%); flex-direction: column;}
+        .login-box { background: linear-gradient(145deg, #151515, #0a0a0a); padding: 3rem; border-radius: 20px; border: 1px solid rgba(212,175,55,.3); text-align: center; width: 100%; max-width: 400px; box-shadow: 0 30px 80px rgba(0,0,0,0.9);}
+        .login-box h2 { color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 2rem; font-size: 1.8rem; letter-spacing: 3px;}
+        .login-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 10px; outline: none; transition: .3s; font-family: 'Montserrat', sans-serif;}
+        .login-box input:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,.2);}
+        .login-box button { width: 100%; padding: 1rem; background: linear-gradient(45deg, var(--gold-dark), var(--gold)); color: #000; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; transition: .3s;}
+        .login-box button:hover { background: var(--gold-bright); transform: translateY(-2px);}
 
         @media (max-width: 900px) {
             .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
@@ -272,7 +367,6 @@
             .footer-right { align-items: center; text-align: center; }
             .footer-logo { height: 90px; }
             
-            /* Admin Responsive */
             .admin-container { flex-direction: column; }
             .admin-sidebar { width: 100%; height: auto; flex-direction: row; overflow-x: auto; padding: 1rem; border-right: none; border-bottom: 1px solid var(--gold-dark); }
             .admin-sidebar h2 { display: none; }
@@ -284,8 +378,20 @@
 </head>
 <body>
 
+    <!-- ===== LOADER ===== -->
+    <div id="premiumLoader" class="premium-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-brand">EMIAN <span>TIME</span></div>
+        <div class="loader-text">Cargando exclusividad...</div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="particles-container" id="particlesContainer"></div>
+
     <!-- ========================================== -->
-    <!-- VISTA USUARIO (PÁGINA PRINCIPAL) -->
+    <!-- VISTA USUARIO -->
     <!-- ========================================== -->
     <div id="user-view">
         <div class="glow-orb orb-1"></div>
@@ -293,7 +399,6 @@
 
         <header>
             <a href="#"><img src="logo.jpeg" alt="EMIAN TIME" class="logo-img"></a>
-            
             <div class="header-actions">
                 <button class="btn-nav" onclick="toggleCart()">
                     <span>Ver Carrito</span> 🛒 <span class="cart-badge" id="cartBadge">0</span>
@@ -303,10 +408,11 @@
 
         <section class="hero">
             <div class="hero-text-bg">EMIAN</div>
+            <i class="fas fa-cog hero-gear" style="position:absolute;top:15%;right:8%;font-size:12rem;color:rgba(212,175,55,.05);animation:spin 40s linear infinite;pointer-events:none;z-index:0;"></i>
             <div class="hero-content">
-                <span class="hero-subtitle">Colección Exclusiva</span>
+                <span class="hero-subtitle">Originales & 1.1 Premium</span>
                 <h1 class="hero-title">El Arte de Medir el Tiempo</h1>
-                <p class="hero-desc">Descubre piezas seleccionadas para quienes valoran la precisión, el diseño y el estatus.</p>
+                <p class="hero-desc">Descubre piezas seleccionadas para quienes valoran la precisión, el diseño y el estatus. Contamos con relojes <strong style="color: var(--gold);">originales y 1.1</strong> — la elección perfecta a tu medida.</p>
                 <a href="#catalogo" class="btn-primary">Explorar Catálogo</a>
             </div>
             <div class="hero-image-container">
@@ -317,41 +423,113 @@
         <div class="marquee-wrapper">
             <div class="marquee-container">
                 <div class="marquee-content">
-                    <span>EXCLUSIVIDAD • ALTA RELOJERÍA • EMIAN TIME • PRESTIGIO • EXCLUSIVIDAD • ALTA RELOJERÍA • EMIAN TIME • PRESTIGIO • </span>
-                    <span>EXCLUSIVIDAD • ALTA RELOJERÍA • EMIAN TIME • PRESTIGIO • EXCLUSIVIDAD • ALTA RELOJERÍA • EMIAN TIME • PRESTIGIO • </span>
+                    <span>EXCLUSIVIDAD • ALTA RELOJERÍA • ORIGINALES Y 1.1 • EMIAN TIME • PRESTIGIO • EXCLUSIVIDAD • ALTA RELOJERÍA • ORIGINALES Y 1.1 • EMIAN TIME • PRESTIGIO • </span>
+                    <span>EXCLUSIVIDAD • ALTA RELOJERÍA • ORIGINALES Y 1.1 • EMIAN TIME • PRESTIGIO • EXCLUSIVIDAD • ALTA RELOJERÍA • ORIGINALES Y 1.1 • EMIAN TIME • PRESTIGIO • </span>
                 </div>
             </div>
         </div>
 
+        <!-- BENEFICIOS -->
+        <section class="features-strip reveal">
+            <div class="feature-item">
+                <i class="fas fa-truck-fast"></i>
+                <h4>Envío Nacional</h4>
+                <p>A todo Colombia</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Garantía Real</h4>
+                <p>Productos verificados</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-gem"></i>
+                <h4>Originales & 1.1</h4>
+                <p>Calidad garantizada</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-headset"></i>
+                <h4>Atención Personal</h4>
+                <p>Te asesoramos 1 a 1</p>
+            </div>
+        </section>
+
+        <!-- PASO A PASO -->
+        <section class="how-to-buy reveal">
+            <div class="section-header">
+                <h2 class="section-title">Cómo Hacer Tu Pedido</h2>
+                <p class="section-subtitle">En 4 simples pasos tendrás tu EMIAN en casa. Rápido, seguro y sin complicaciones.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <i class="fas fa-search step-icon"></i>
+                    <h4>Elige tu Reloj</h4>
+                    <p>Explora el catálogo y encuentra tu favorito</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <i class="fas fa-cart-plus step-icon"></i>
+                    <h4>Añade al Carrito</h4>
+                    <p>Selecciona cantidad y confirma tu selección</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <i class="fab fa-whatsapp step-icon"></i>
+                    <h4>Confirma por WhatsApp</h4>
+                    <p>Te enviamos los métodos de pago disponibles</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <i class="fas fa-truck-fast step-icon"></i>
+                    <h4>Recibe en Casa</h4>
+                    <p>Envío seguro y rápido a todo el país</p>
+                </div>
+            </div>
+        </section>
+
         <section class="catalogo-section" id="catalogo">
             <div class="section-header">
                 <h2 class="section-title">Nuestra Colección</h2>
-                
                 <div class="gender-filters">
                     <button class="gender-btn active" onclick="changeGender('all', this)">Todos</button>
                     <button class="gender-btn" onclick="changeGender('hombre', this)">Caballero</button>
                     <button class="gender-btn" onclick="changeGender('dama', this)">Dama</button>
                 </div>
-
                 <div class="search-container">
                     <input type="text" id="searchInput" class="search-input" placeholder="Buscar por marca o modelo...">
                 </div>
             </div>
-
-            <div class="grid-container" id="catalogoGrid">
-                <!-- Los productos se cargan aquí dinámicamente -->
-            </div>
+            <div class="grid-container" id="catalogoGrid"></div>
             <div class="pagination" id="pagination"></div>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section class="feedback-section reveal">
+            <div class="section-header">
+                <h2 class="section-title">Tu Opinión Nos Importa</h2>
+                <p class="section-subtitle">Cuéntanos cómo podemos mejorar tu experiencia EMIAN. Tu mensaje llega directo a nuestro equipo.</p>
+            </div>
+            <form class="feedback-form" id="feedbackForm" onsubmit="submitFeedback(event)">
+                <div class="feedback-success" id="feedbackSuccess">
+                    <i class="fas fa-check-circle"></i> ¡Gracias! Tu mensaje fue enviado con éxito.
+                </div>
+                <div class="feedback-row">
+                    <input type="text" id="fbName" placeholder="Tu nombre *" required maxlength="80">
+                    <input type="email" id="fbEmail" placeholder="Tu correo (opcional)" maxlength="120">
+                </div>
+                <textarea id="fbMessage" placeholder="Cuéntanos qué podemos mejorar o qué te gustaría ver..." required maxlength="1000"></textarea>
+                <button type="submit" id="fbSubmitBtn">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                </button>
+            </form>
         </section>
 
         <footer>
             <div class="footer-left">
                 <img src="logo.jpeg" alt="EMIAN TIME" class="footer-logo">
             </div>
-            
             <div class="footer-right">
                 <button class="btn-warranty" onclick="openWarrantyModal()"><i class="fas fa-shield-alt"></i> Políticas de Garantía</button>
-                
                 <div class="social-icons">
                     <a href="https://www.facebook.com/profile.php?id=61594985146628" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://www.instagram.com/emian_time_relojeria/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
@@ -362,7 +540,11 @@
             </div>
         </footer>
 
-        <!-- MODAL USUARIO PRODUCTO -->
+        <a href="https://wa.me/573214723967" target="_blank" class="float-whatsapp" title="Escríbenos por WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <!-- MODAL PRODUCTO -->
         <div id="productModal" class="modal">
             <div class="modal-content">
                 <span class="close-modal" onclick="closeModal()">&times;</span>
@@ -381,7 +563,6 @@
                         <div class="spec-item"><i class="fa-solid fa-link"></i><div><strong>Pulso</strong><span id="specStrap">-</span></div></div>
                     </div>
                     <p class="modal-desc" id="modalDesc">Descripción del reloj...</p>
-                    <div class="availability">Disponibilidad: <span>10 disponibles</span></div>
                     <div class="qty-buy-row">
                         <input type="number" id="modalQty" class="qty-input" value="1" min="1" max="10">
                         <button class="modal-btn-buy" onclick="addToCartFromModal()">Añadir al Carrito 🛒</button>
@@ -390,14 +571,12 @@
             </div>
         </div>
 
-        <!-- MODAL USUARIO GARANTÍA -->
+        <!-- MODAL GARANTÍA -->
         <div id="warrantyModal" class="modal">
             <div class="modal-content">
                 <span class="close-modal" onclick="document.getElementById('warrantyModal').classList.remove('active')">&times;</span>
                 <h2 class="modal-title" style="padding: 2rem 2.5rem 0; color: var(--gold);">Políticas de Garantía</h2>
-                <div class="warranty-body" id="userWarrantyText">
-                    Cargando políticas...
-                </div>
+                <div class="warranty-body" id="userWarrantyText">Cargando políticas...</div>
             </div>
         </div>
 
@@ -424,14 +603,12 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- VISTA ADMINISTRADOR -->
+    <!-- VISTA ADMIN -->
     <!-- ========================================== -->
     <div id="admin-view" class="admin-container hidden">
-        
-        <!-- LOGIN ADMIN -->
         <div id="admin-login" class="login-container">
             <div class="login-box">
-                <h2>Admin EMIAN</h2>
+                <h2>ADMIN EMIAN</h2>
                 <input type="email" id="adminEmail" placeholder="Correo electrónico">
                 <input type="password" id="adminPassword" placeholder="Contraseña">
                 <button onclick="loginAdmin()">Ingresar</button>
@@ -440,108 +617,128 @@
             </div>
         </div>
 
-        <!-- PANEL ADMIN (Oculto hasta loguearse) -->
         <div id="admin-panel" class="admin-container hidden" style="position: relative;">
-            <!-- Sidebar -->
             <div class="admin-sidebar">
                 <h2>ADMIN EMIAN</h2>
                 <div class="admin-menu-item active" onclick="changeAdminCategory('hombre', this)"><i class="fas fa-mars"></i> Caballero</div>
                 <div class="admin-menu-item" onclick="changeAdminCategory('dama', this)"><i class="fas fa-venus"></i> Dama</div>
                 <div class="admin-menu-item" onclick="changeAdminCategory('combo', this)"><i class="fas fa-box-open"></i> Combos</div>
                 <div class="admin-menu-item" onclick="changeAdminCategory('garantia', this)"><i class="fas fa-shield-alt"></i> Garantías</div>
+                <div class="admin-menu-item" onclick="changeAdminCategory('feedback', this)"><i class="fas fa-envelope"></i> Mensajes</div>
                 <div style="margin-top: auto; padding: 2rem; display: flex; flex-direction: column; gap: 10px;">
                     <button class="btn-cancel" style="width: 100%;" onclick="logoutAdmin()">Cerrar Sesión</button>
                     <button class="btn-cancel" style="width: 100%;" onclick="window.location.hash = ''">Salir al Catálogo</button>
                 </div>
             </div>
 
-            <!-- Contenido Principal Admin -->
             <div class="admin-content">
+                <!-- Stats Overview -->
+                <div class="admin-stats" id="admin-stats">
+                    <div class="admin-stat-box">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info"><h3 id="statTotal">0</h3><p>Total Productos</p></div>
+                    </div>
+                    <div class="admin-stat-box">
+                        <i class="fas fa-mars"></i>
+                        <div class="stat-info"><h3 id="statHombre">0</h3><p>Caballero</p></div>
+                    </div>
+                    <div class="admin-stat-box">
+                        <i class="fas fa-venus"></i>
+                        <div class="stat-info"><h3 id="statDama">0</h3><p>Dama</p></div>
+                    </div>
+                    <div class="admin-stat-box">
+                        <i class="fas fa-envelope"></i>
+                        <div class="stat-info"><h3 id="statFeedback">0</h3><p>Mensajes</p></div>
+                    </div>
+                </div>
+
                 <div class="admin-header" id="admin-header-controls">
                     <h1 id="admin-title">Relojes de Caballero</h1>
                     <button class="btn-add" onclick="openAdminForm()"><i class="fas fa-plus"></i> Agregar Producto</button>
                 </div>
                 
-                <!-- Cuadrícula de Productos -->
                 <div class="admin-grid" id="admin-grid"></div>
 
-                <!-- Editor de Garantía (Oculto por defecto) -->
                 <div class="warranty-editor hidden" id="warranty-editor-container">
                     <h2><i class="fas fa-shield-alt"></i> Editor de Políticas de Garantía</h2>
                     <p style="color: #888; margin-bottom: 1rem;">Escribe aquí las condiciones. Este texto se mostrará a los clientes.</p>
                     <textarea id="warrantyTextInput" placeholder="Ej: Todos nuestros relojes cuentan con 6 meses de garantía..."></textarea>
                     <button class="btn-save" onclick="saveWarrantyText()"><i class="fas fa-save"></i> Guardar Cambios</button>
                 </div>
+
+                <div class="feedback-admin hidden" id="feedback-admin-container"></div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL ADMIN (FORMULARIO PRODUCTO) -->
-    <!-- ========================================== -->
+    <!-- MODAL ADMIN FORM (HORIZONTAL GRANDE) -->
     <div id="adminFormModal" class="admin-modal">
         <div class="admin-form">
             <h2 id="formTitle">Agregar Producto</h2>
             <form id="productForm" onsubmit="saveProduct(event)">
                 <input type="hidden" id="prodId">
                 
-                <div class="form-group">
-                    <label>Nombre del Reloj / Combo</label>
-                    <input type="text" id="prodName" required placeholder="Ej: Rolex Perpetual">
-                </div>
-                
-                <div class="form-group">
-                    <label>Precio (Solo números)</label>
-                    <input type="number" id="prodPrice" required placeholder="Ej: 150000">
-                </div>
-
-                <div class="form-group">
-                    <label>Categoría</label>
-                    <select id="prodCategory" required>
-                        <option value="hombre">Caballero</option>
-                        <option value="dama">Dama</option>
-                        <option value="combo">Combo</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Movimiento</label>
-                    <select id="prodMov">
-                        <option value="Cuarzo">Cuarzo</option>
-                        <option value="Automático">Automático</option>
-                        <option value="Digital">Digital</option>
-                    </select>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre del Reloj / Combo</label>
+                        <input type="text" id="prodName" required placeholder="Ej: Rolex Perpetual">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (Solo números)</label>
+                        <input type="number" id="prodPrice" required placeholder="Ej: 150000">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="prodCategory" required>
+                            <option value="hombre">Caballero</option>
+                            <option value="dama">Dama</option>
+                            <option value="combo">Combo</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Cronógrafo</label>
-                    <select id="prodChrono">
-                        <option value="No">No</option>
-                        <option value="Sí">Sí</option>
-                    </select>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Movimiento</label>
+                        <select id="prodMov">
+                            <option value="Cuarzo">Cuarzo</option>
+                            <option value="Automático">Automático</option>
+                            <option value="Digital">Digital</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cronógrafo</label>
+                        <select id="prodChrono">
+                            <option value="No">No</option>
+                            <option value="Sí">Sí</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pulso</label>
+                        <select id="prodStrap">
+                            <option value="Acero">Acero</option>
+                            <option value="Cuero Premium">Cuero Premium</option>
+                            <option value="Silicona">Silicona</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Pulso</label>
-                    <select id="prodStrap">
-                        <option value="Acero">Acero</option>
-                        <option value="Cuero Premium">Cuero Premium</option>
-                        <option value="Silicona">Silicona</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
+                <div class="form-group full-width" style="margin-bottom:1.2rem;">
                     <label>Descripción</label>
                     <textarea id="prodDesc" placeholder="Breve descripción del producto..."></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label>Subir Imagen (A Supabase Storage)</label>
-                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)">
-                    <p style="font-size: 0.7rem; color: #888; margin-top: 5px;">*Sube imágenes ligeras (Menos de 2MB).</p>
-                    <img id="prodImagePreview" class="image-preview">
-                    <!-- No más Base64, guardamos el archivo en sí -->
-                    <input type="hidden" id="prodImageUploadedUrl">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Subir Imagen (Supabase Storage)</label>
+                        <input type="file" id="prodImageFile" accept="image/*" onchange="handleImageUpload(event)">
+                        <p style="font-size: 0.7rem; color: #888; margin-top: 5px;">*Sube imágenes ligeras (Menos de 2MB).</p>
+                        <input type="hidden" id="prodImageUploadedUrl">
+                    </div>
+                    <div class="form-group">
+                        <label>Vista Previa</label>
+                        <img id="prodImagePreview" class="image-preview">
+                    </div>
                 </div>
 
                 <div class="form-actions">
@@ -555,11 +752,7 @@
     <script>
         const PHONE = "573214723967"; 
 
-        // ==========================================
-        // CONEXIÓN A SUPABASE
-        // ==========================================
         const SUPABASE_URL = 'https://fdnrjrwvszenjtmdamxy.supabase.co';
-        // 👇 PEGA AQUÍ TU CLAVE PUBLICABLE COMPLETA (la que empieza con sb_publishable_...) 👇
         const SUPABASE_PUBLIC_KEY = 'sb_publishable_UgzrIwewEVVp5vLe1ouIGQ_AhJCQ0XJ'; 
         
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY);
@@ -571,6 +764,7 @@
         async function fetchProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id');
             if (error) { console.error('Error cargando:', error); return; }
+            const maxId = data.reduce((m, p) => Math.max(m, p.id), 0);
             watchesData = data.map(p => ({
                 id: p.id,
                 gender: p.gender,
@@ -579,10 +773,12 @@
                 mov: p.mov,
                 chrono: p.chrono,
                 strap: p.strap,
-                desc: p.description, // Mapeado de 'description' en Supabase a 'desc' en JS
+                desc: p.description,
+                isNew: p.id > maxId - 3,
                 img: p.img.length > 0 ? p.img : ['https://via.placeholder.com/300?text=No+Image']
             }));
             renderCatalog();
+            updateAdminStats();
             if(window.location.hash === '#admin') renderAdminList();
         }
 
@@ -595,9 +791,19 @@
             }
         }
 
-        // ==========================================
-        // 2. VISTA USUARIO
-        // ==========================================
+        async function updateAdminStats() {
+            const total = watchesData.length;
+            const hombre = watchesData.filter(w => w.gender === 'hombre').length;
+            const dama = watchesData.filter(w => w.gender === 'dama').length;
+            document.getElementById('statTotal').innerText = total;
+            document.getElementById('statHombre').innerText = hombre;
+            document.getElementById('statDama').innerText = dama;
+            
+            const { count } = await supabaseClient.from('feedback').select('*', { count: 'exact', head: true }).eq('read', false);
+            document.getElementById('statFeedback').innerText = count || 0;
+        }
+
+        // ===== CATALOGO =====
         let currentPage = 1;
         const itemsPerPage = 8;
         let currentGender = 'all';
@@ -631,6 +837,7 @@
                     const cardHTML = `
                         <div class="card tilt-card">
                             <div class="card-img-container" onclick="openModal(${watch.id})">
+                                ${watch.isNew ? '<div class="card-new-badge">Nuevo</div>' : ''}
                                 <div class="card-slider">${sliderHTML}</div>
                                 ${watch.img.length > 1 ? `
                                     <button class="slider-btn prev" onclick="event.stopPropagation(); moveCardSlider(this, -1)">❮</button>
@@ -685,9 +892,7 @@
             document.getElementById('warrantyModal').classList.add('active');
         }
 
-        // ==========================================
-        // 3. MODAL Y CARRITO USUARIO
-        // ==========================================
+        // ===== MODAL / CARRITO =====
         const modal = document.getElementById('productModal');
         const modalMainImg = document.getElementById('modalMainImg');
         const modalThumbsContainer = document.getElementById('modalThumbs');
@@ -818,10 +1023,37 @@
             window.open(`https://wa.me/${PHONE}?text=${message}`, '_blank');
         }
 
+        // ===== FEEDBACK (USUARIO) =====
+        async function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('fbName').value.trim();
+            const email = document.getElementById('fbEmail').value.trim();
+            const message = document.getElementById('fbMessage').value.trim();
+            const btn = document.getElementById('fbSubmitBtn');
+            const successMsg = document.getElementById('feedbackSuccess');
+            
+            if (!name || !message) return alert("Por favor completa los campos obligatorios.");
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            
+            const { error } = await supabaseClient.from('feedback').insert({ name, email: email || null, message });
+            
+            if (error) {
+                alert("Error al enviar: " + error.message + "\n\nVerifica que la tabla 'feedback' esté creada en Supabase.");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Mensaje';
+            } else {
+                document.getElementById('feedbackForm').reset();
+                successMsg.classList.add('show');
+                setTimeout(() => successMsg.classList.remove('show'), 5000);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Mensaje';
+                updateAdminStats();
+            }
+        }
 
-        // ==========================================
-        // 4. LÓGICA DEL ADMINISTRADOR Y AUTENTICACIÓN
-        // ==========================================
+        // ===== ADMIN =====
         let adminCategory = 'hombre';
 
         async function checkSession() {
@@ -836,15 +1068,20 @@
             const loginScreen = document.getElementById('admin-login');
             const adminPanel = document.getElementById('admin-panel');
 
+            ['particlesContainer','cursorDot','cursorRing','scrollProgress'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = isAdminHash ? 'none' : '';
+            });
+
             if (isAdminHash) {
                 userView.classList.add('hidden');
                 adminView.classList.remove('hidden');
-                
                 await checkSession();
                 if (currentUser) {
                     loginScreen.classList.add('hidden');
                     adminPanel.classList.remove('hidden');
                     renderAdminList();
+                    updateAdminStats();
                 } else {
                     loginScreen.classList.remove('hidden');
                     adminPanel.classList.add('hidden');
@@ -860,12 +1097,9 @@
             const email = document.getElementById('adminEmail').value;
             const password = document.getElementById('adminPassword').value;
             const errorEl = document.getElementById('loginError');
-            
             errorEl.innerText = "Cargando...";
             const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-            
             if (error) {
-                // 👇 CAMBIA ESTA LÍNEA PARA VER EL ERROR REAL
                 errorEl.innerText = "Error: " + error.message; 
                 console.error("Error de Supabase:", error);
             } else {
@@ -888,21 +1122,29 @@
             document.querySelectorAll('.admin-menu-item').forEach(item => item.classList.remove('active'));
             btnElement.classList.add('active');
             
-            const titles = { 'hombre': 'Relojes de Caballero', 'dama': 'Relojes de Dama', 'combo': 'Combos', 'garantia': 'Gestión de Garantía' };
+            const titles = { 'hombre': 'Relojes de Caballero', 'dama': 'Relojes de Dama', 'combo': 'Combos', 'garantia': 'Gestión de Garantía', 'feedback': 'Mensajes de Clientes' };
             document.getElementById('admin-title').innerText = titles[category];
             
             const headerControls = document.getElementById('admin-header-controls');
             const productGrid = document.getElementById('admin-grid');
             const warrantyEditor = document.getElementById('warranty-editor-container');
+            const feedbackContainer = document.getElementById('feedback-admin-container');
+            const addBtn = headerControls.querySelector('.btn-add');
+
+            // Ocultar todos
+            productGrid.classList.add('hidden');
+            warrantyEditor.classList.add('hidden');
+            feedbackContainer.classList.add('hidden');
+            addBtn.style.display = 'none';
 
             if (category === 'garantia') {
-                headerControls.querySelector('.btn-add').style.display = 'none';
-                productGrid.classList.add('hidden');
                 warrantyEditor.classList.remove('hidden');
+            } else if (category === 'feedback') {
+                feedbackContainer.classList.remove('hidden');
+                loadFeedback();
             } else {
-                headerControls.querySelector('.btn-add').style.display = 'flex';
                 productGrid.classList.remove('hidden');
-                warrantyEditor.classList.add('hidden');
+                addBtn.style.display = 'flex';
                 renderAdminList();
             }
         }
@@ -914,7 +1156,7 @@
             
             adminGrid.innerHTML = '';
             if (filtered.length === 0) {
-                adminGrid.innerHTML = '<p style="color: #888; grid-column: 1/-1;">No hay productos en esta categoría.</p>';
+                adminGrid.innerHTML = '<p style="color: #888; grid-column: 1/-1; padding: 2rem;">No hay productos en esta categoría.</p>';
                 return;
             }
 
@@ -933,13 +1175,66 @@
             });
         }
 
+        async function loadFeedback() {
+            const container = document.getElementById('feedback-admin-container');
+            container.innerHTML = '<p style="color:#888;">Cargando mensajes...</p>';
+            
+            const { data, error } = await supabaseClient.from('feedback').select('*').order('created_at', { ascending: false });
+            
+            if (error) {
+                container.innerHTML = '<p style="color:#ff4444; padding:1rem; background:rgba(255,68,68,.1); border-radius:8px;">Error al cargar mensajes: ' + error.message + '<br><small>Asegúrate de haber creado la tabla "feedback" en Supabase.</small></p>';
+                return;
+            }
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<p style="color:#888; padding:2rem; text-align:center;">No hay mensajes todavía.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            data.forEach(fb => {
+                const date = new Date(fb.created_at).toLocaleString('es-CO');
+                container.innerHTML += `
+                    <div class="feedback-card ${fb.read ? '' : 'unread'}">
+                        <div class="feedback-card-head">
+                            <strong>${escapeHtml(fb.name)}</strong>
+                            <span class="fb-date">${date}</span>
+                        </div>
+                        ${fb.email ? `<div class="feedback-card-email"><i class="fas fa-envelope"></i> ${escapeHtml(fb.email)}</div>` : ''}
+                        <div class="feedback-card-message">${escapeHtml(fb.message)}</div>
+                        <div class="feedback-card-actions">
+                            ${!fb.read ? `<button class="btn-edit" onclick="markFeedbackRead(${fb.id})"><i class="fas fa-check"></i> Marcar leído</button>` : ''}
+                            <button class="btn-delete" onclick="deleteFeedback(${fb.id})"><i class="fas fa-trash"></i> Eliminar</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        async function markFeedbackRead(id) {
+            const { error } = await supabaseClient.from('feedback').update({ read: true }).eq('id', id);
+            if (error) alert("Error: " + error.message);
+            else { loadFeedback(); updateAdminStats(); }
+        }
+
+        async function deleteFeedback(id) {
+            if (!confirm('¿Eliminar este mensaje?')) return;
+            const { error } = await supabaseClient.from('feedback').delete().eq('id', id);
+            if (error) alert("Error: " + error.message);
+            else { loadFeedback(); updateAdminStats(); }
+        }
+
         async function saveWarrantyText() {
             const text = document.getElementById('warrantyTextInput').value;
             const { error } = await supabaseClient.from('settings').upsert({ key: 'warranty_text', value: text });
-            
-            if (error) {
-                alert("Error al guardar: " + error.message);
-            } else {
+            if (error) alert("Error al guardar: " + error.message);
+            else {
                 alert("✅ Políticas de garantía guardadas exitosamente.");
                 warrantyText = text;
                 document.getElementById('userWarrantyText').innerText = text;
@@ -964,7 +1259,6 @@
             const file = event.target.files[0];
             if (!file) return;
             if (file.size > 2 * 1024 * 1024) return alert("La imagen es muy grande (Máx 2MB).");
-
             const reader = new FileReader();
             reader.onload = function(e) { document.getElementById('prodImagePreview').src = e.target.result; document.getElementById('prodImagePreview').style.display = 'block'; };
             reader.readAsDataURL(file);
@@ -996,13 +1290,9 @@
             
             try {
                 let uploadedUrl = document.getElementById('prodImageUploadedUrl').value;
-                
-                if (fileInput.files.length > 0) {
-                    uploadedUrl = await uploadFileToSupabase(fileInput.files[0]);
-                }
+                if (fileInput.files.length > 0) uploadedUrl = await uploadFileToSupabase(fileInput.files[0]);
 
                 let currentImages = uploadedUrl ? [uploadedUrl] : [];
-                
                 if (id) {
                     const existing = watchesData.find(w => w.id == id);
                     if (!uploadedUrl && existing) currentImages = existing.img;
@@ -1010,16 +1300,7 @@
                     currentImages = ['https://via.placeholder.com/300?text=No+Image'];
                 }
 
-                const payload = { 
-                    name, 
-                    price, 
-                    gender: category, 
-                    mov, 
-                    chrono, 
-                    strap, 
-                    description: desc, // Enviamos a 'description' en Supabase
-                    img: currentImages 
-                };
+                const payload = { name, price, gender: category, mov, chrono, strap, description: desc, img: currentImages };
 
                 if (id) {
                     const { error } = await supabaseClient.from('products').update(payload).eq('id', id);
@@ -1041,7 +1322,6 @@
         function editProduct(id) {
             const product = watchesData.find(w => w.id === id);
             if (!product) return;
-
             document.getElementById('prodId').value = product.id;
             document.getElementById('prodName').value = product.name;
             document.getElementById('prodPrice').value = product.price;
@@ -1050,12 +1330,10 @@
             document.getElementById('prodChrono').value = product.chrono;
             document.getElementById('prodStrap').value = product.strap;
             document.getElementById('prodDesc').value = product.desc;
-            
             document.getElementById('prodImagePreview').src = product.img[0];
             document.getElementById('prodImagePreview').style.display = 'block';
             document.getElementById('prodImageUploadedUrl').value = ''; 
             document.getElementById('prodImageFile').value = ''; 
-
             document.getElementById('formTitle').innerText = 'Editar Producto';
             document.getElementById('adminFormModal').classList.add('active');
         }
@@ -1067,15 +1345,79 @@
             else await fetchProducts();
         }
 
-        // ==========================================
-        // 5. INICIALIZACIÓN
-        // ==========================================
+        // ===== INIT =====
         document.addEventListener('DOMContentLoaded', async () => {
             await fetchWarranty();
             await fetchProducts(); 
             await checkAdminMode();
         });
 
+        // ===== EFECTOS =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('premiumLoader');
+                if (loader) loader.classList.add('hidden-loader');
+            }, 700);
+        });
+
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorRing = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', (e) => {
+            mx = e.clientX; my = e.clientY;
+            if (cursorDot) { cursorDot.style.left = mx + 'px'; cursorDot.style.top = my + 'px'; }
+        });
+        function animateRing() {
+            rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+            if (cursorRing) { cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px'; }
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('a, button, .card, .gender-btn, .page-btn, .modal-btn-buy') && cursorRing) cursorRing.classList.add('hovering');
+        });
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest('a, button, .card, .gender-btn, .page-btn, .modal-btn-buy') && cursorRing) cursorRing.classList.remove('hovering');
+        });
+
+        window.addEventListener('scroll', () => {
+            const t = window.scrollY;
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const sp = document.getElementById('scrollProgress');
+            if (sp) sp.style.width = (t / h) * 100 + '%';
+        });
+
+        const particlesContainer = document.getElementById('particlesContainer');
+        if (particlesContainer) {
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (12 + Math.random() * 15) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.opacity = 0.3 + Math.random() * 0.5;
+                particlesContainer.appendChild(p);
+            }
+        }
+
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        const heroSection = document.querySelector('.hero');
+        const heroImgContainer = document.querySelector('.hero-image-container');
+        if (heroSection && heroImgContainer) {
+            heroSection.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 25;
+                const y = (e.clientY / window.innerHeight - 0.5) * 25;
+                heroImgContainer.style.transform = `translate(${x}px, ${y}px)`;
+                heroImgContainer.style.transition = 'transform 0.15s ease-out';
+            });
+            heroSection.addEventListener('mouseleave', () => {
+                heroImgContainer.style.transform = 'translate(0,0)';
+            });
+        }
     </script>
 </body>
 </html>
